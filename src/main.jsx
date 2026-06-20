@@ -4,8 +4,13 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 
 import './index.css';
 import App from './App.jsx';
+import { AuthProvider } from './context/AuthContext.jsx';
 
-/*
+import LoginPage from './pages/LoginPage.jsx';
+import RegistroPage from './pages/RegistroPage.jsx';
+import PartidosPage from './pages/PartidosPage.jsx';
+import AdminUsuariosPage from './pages/AdminUsuariosPage.jsx';
+
 const router = createBrowserRouter([
     {
         element: <App />,
@@ -16,9 +21,7 @@ const router = createBrowserRouter([
             { path: '/admin/usuarios', element: <AdminUsuariosPage /> }
         ]
     }
-]);*/
-
-const router = {}
+]);
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>

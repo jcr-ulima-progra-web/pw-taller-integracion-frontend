@@ -6,7 +6,7 @@ const App = () => (
     <>
         <Navbar />
         <main className="container">
-            <h1>Bienvenido a la aplicación de gestión de partidos</h1>
+            <Outlet />
         </main>
     </>
 );
