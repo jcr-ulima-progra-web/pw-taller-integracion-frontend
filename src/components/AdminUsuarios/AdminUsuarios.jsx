@@ -1,8 +1,23 @@
+import { useEffect, useState } from 'react';
+import adminService from '../../services/admin.service.js';
+
 const AdminUsuarios = () => {
 
-    const [usuarios, setUsuarios] = React.useState([]);
-    const [cargando, setCargando] = React.useState(true);
-    const [error, setError] = React.useState(null);
+    const [usuarios, setUsuarios] = useState([]);
+    const [cargando, setCargando] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        adminService.listarUsuarios()
+            .then((data) => {
+                setUsuarios(data);
+                setCargando(false);
+            })
+            .catch((err) => {
+                setError(err.message);
+                setCargando(false);
+            });
+    },[]);
 
     return (
         <div className="page">
